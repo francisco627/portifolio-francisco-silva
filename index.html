@@ -280,6 +280,48 @@
       color: var(--text-muted);
     }
 
+    /* Demo Video Section */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .video-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+      background: #060911;
+    }
+
+    .video-caption {
+      padding: 14px 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .video-highlights {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .video-highlights li strong {
+      color: #f1f5f9;
+    }
+
     /* Filter Tabs */
     .filters {
       display: flex;
@@ -462,6 +504,7 @@
 
     @media (max-width: 820px) {
       .about-grid,
+      .video-grid,
       .contact-box {
         grid-template-columns: 1fr;
       }
@@ -486,6 +529,7 @@
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a>
+        <a href="#demo">Demonstração</a>
         <a href="#projetos">Projetos</a>
         <a href="#stack">Stack Técnica</a>
         <a href="#contato">Contato</a>
@@ -507,7 +551,7 @@
         </p>
         <div class="hero-actions">
           <a href="#projetos" class="btn btn-primary">Explorar Projetos</a>
-          <a href="#contato" class="btn btn-secondary">Entrar em Contato</a>
+          <a href="#demo" class="btn btn-secondary">Ver Demonstração em Vídeo</a>
         </div>
 
         <div class="metrics">
@@ -573,6 +617,42 @@
       </div>
     </section>
 
+    <!-- DEMONSTRAÇÃO EM VÍDEO -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Walkthrough Interativo</div>
+          <h2 class="section-title">Executive FP&amp;A Analytics &amp; Forecast (v5.0)</h2>
+          <p class="section-subtitle">
+            Demonstração de simulação financeira, cenários preditivos, análise de sensibilidade e DRE gerencial consolidada e por unidade de negócio.
+          </p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-wrapper">
+            <video controls preload="metadata" playsinline>
+              <source src="demo-fpa.mp4" type="video/mp4" />
+              Seu navegador não suporta reprodução de vídeo HTML5.
+            </video>
+            <div class="video-caption">
+              Gravação de tela: simulação de cenários, choques de sensibilidade Q4, Bridge EBITDA e DRE Gerencial &amp; Preditiva.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>O que é apresentado na demonstração</h3>
+            <ul class="video-highlights">
+              <li><strong>Visão por Unidade de Negócio:</strong> Alternância entre <em>Consolidado Grupo</em>, <em>Operações Logísticas</em>, <em>Gestão de Frotas &amp; Mobilidade</em> e <em>Serviços Financeiros &amp; Tech</em>.</li>
+              <li><strong>Cenários Preditivos:</strong> Comparação dinâmica entre <em>Conservador P90</em>, <em>Base IP65</em> e <em>Otimista IP10</em> com leitura de probabilidade de meta.</li>
+              <li><strong>Simulador What-If (Q4):</strong> Ajustes interativos de choque de volume, repasse tarifário e variação de custos/CMO com recálculo em tempo real e reset rápido.</li>
+              <li><strong>Bridge EBITDA &amp; Drivers (SHAP):</strong> Decomposição de variações frente ao orçamento/YTD e explicação da elasticidade marginal por driver.</li>
+              <li><strong>DRE Gerencial &amp; Preditiva:</strong> Tabela estruturada com exportação CSV, recálculo e alternância entre valores em <strong>R$ Mi</strong> e <strong>Análise Vertical (% RL)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJETOS -->
     <section id="projetos">
       <div class="container">
@@ -580,20 +660,80 @@
           <div class="section-kicker">Portfólio Técnico</div>
           <h2 class="section-title">Projetos em Destaque</h2>
           <p class="section-subtitle">
-            Soluções desenvolvidas para engenharia de dados, controladoria, finanças, governança de BI e automação inteligente.
+            Soluções desenvolvidas para receita de holding, DRE gerencial/preditiva, indicadores financeiros, engenharia de dados e automação.
           </p>
         </div>
 
         <div class="filters" role="tablist" aria-label="Filtrar projetos">
           <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="bi">BI, DRE &amp; Finanças</button>
           <button class="filter-btn" data-filter="engenharia">Engenharia &amp; ETL</button>
-          <button class="filter-btn" data-filter="bi">BI &amp; Finanças</button>
           <button class="filter-btn" data-filter="automacao">Automação &amp; Apps</button>
           <button class="filter-btn" data-filter="ds">Data Science</button>
         </div>
 
         <div class="projects-grid">
-          <!-- Projeto 1 -->
+          <!-- Projeto 1: Receita de Holding Automatizada -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">Holding &amp; Automação de Receita</span>
+              <h3>Projeto Automatizado de Receita de uma Holding</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Consolidar e automatizar a apuração de receitas entre múltiplas empresas e unidades de negócio da holding, eliminando planilhas manuais e divergências de fechamento.</li>
+                <li><strong>Solução:</strong> Pipeline automatizado de extração, padronização e consolidação de receitas com regras de negócio, conciliação por empresa/unidade e visão comparativa contra orçamento e períodos anteriores.</li>
+                <li><strong>Impacto:</strong> Maior velocidade no fechamento mensal, rastreabilidade de números e padronização da base de receita para relatórios executivos.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Holding</span>
+              <span class="tag">Automação de Receita</span>
+              <span class="tag">Consolidação</span>
+              <span class="tag">Python / SQL</span>
+              <span class="tag">BI Corporativo</span>
+            </div>
+          </article>
+
+          <!-- Projeto 2: DRE Gerencial & Preditiva -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">FP&amp;A &amp; DRE</span>
+              <h3>DRE Gerencial &amp; Preditiva com Simulador What-If</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Integrar Real YTD, Orçado, Forecast e simulações de cenário em uma estrutura de DRE ágil, permitindo testar impactos operacionais e financeiros antes do fechamento.</li>
+                <li><strong>Solução:</strong> Aplicação analítica com cenários preditivos (P90, IP65, IP10), simulador <em>What-If</em> de sensibilidade, <em>Bridge EBITDA</em>, <em>Drivers SHAP</em> e DRE com alternância entre valores (R$ Mi) e análise vertical (% RL).</li>
+                <li><strong>Impacto:</strong> Simulação rápida de cenários de margem, lucro bruto, EBITDA e lucro líquido com exportação direta e transparência nos drivers de resultado.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">DRE Gerencial</span>
+              <span class="tag">Forecast &amp; What-If</span>
+              <span class="tag">Bridge EBITDA</span>
+              <span class="tag">SHAP Drivers</span>
+              <span class="tag">Análise Vertical</span>
+            </div>
+          </article>
+
+          <!-- Projeto 3: Relatório de Indicadores Financeiros -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">Indicadores Financeiros &amp; EPM</span>
+              <h3>Relatório de Indicadores Financeiros (ROE, ROIC &amp; KPIs)</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Centralizar indicadores financeiros e de rentabilidade — como <strong>ROE</strong>, <strong>ROIC</strong>, margens, variações e métricas de risco/retorno — com consistência entre bases contábeis e gerenciais.</li>
+                <li><strong>Solução:</strong> Estruturação de relatórios financeiros e painéis de indicadores (incluindo entregas no <strong>Oracle Cloud EPM</strong> e modelagem analítica em BI) com validação de saldos, variações e leitura executiva.</li>
+                <li><strong>Impacto:</strong> Visão clara de retorno sobre capital, eficiência e desvios relevantes para decisões de Controladoria e liderança financeira.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Indicadores Financeiros</span>
+              <span class="tag">ROE / ROIC</span>
+              <span class="tag">Oracle Cloud EPM</span>
+              <span class="tag">Controladoria</span>
+              <span class="tag">KPIs Executivos</span>
+            </div>
+          </article>
+
+          <!-- Projeto 4: SAP FBL3N + Streamlit -->
           <article class="project-card" data-category="engenharia">
             <div>
               <span class="project-category">Engenharia &amp; SAP</span>
@@ -613,7 +753,7 @@
             </div>
           </article>
 
-          <!-- Projeto 2 -->
+          <!-- Projeto 5: Parquet Conciliação -->
           <article class="project-card" data-category="engenharia">
             <div>
               <span class="project-category">Data Lakehouse &amp; ETL</span>
@@ -633,26 +773,7 @@
             </div>
           </article>
 
-          <!-- Projeto 3 -->
-          <article class="project-card" data-category="bi">
-            <div>
-              <span class="project-category">EPM &amp; Controladoria</span>
-              <h3>Relatórios Financeiros ROE e ROIC no Oracle Cloud EPM</h3>
-              <ul class="project-details">
-                <li><strong>Desafio:</strong> Padronizar a apuração e disponibilização de indicadores de rentabilidade (ROE e ROIC) para análise societária e executiva.</li>
-                <li><strong>Solução:</strong> Estruturação de consultas e relatórios financeiros no <strong>Oracle Cloud EPM</strong> com validação cruzada de saldos e variações entre períodos.</li>
-                <li><strong>Impacto:</strong> Rastreabilidade de indicadores financeiros críticos e agilidade no fechamento gerencial.</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Oracle Cloud EPM</span>
-              <span class="tag">ROE / ROIC</span>
-              <span class="tag">Controladoria</span>
-              <span class="tag">Análise Financeira</span>
-            </div>
-          </article>
-
-          <!-- Projeto 4 -->
+          <!-- Projeto 6: Portal SharePoint & Governança -->
           <article class="project-card" data-category="bi">
             <div>
               <span class="project-category">BI Corporativo &amp; Governança</span>
@@ -672,7 +793,7 @@
             </div>
           </article>
 
-          <!-- Projeto 5 -->
+          <!-- Projeto 7: Demand Day -->
           <article class="project-card" data-category="automacao">
             <div>
               <span class="project-category">Produto Interno &amp; Web App</span>
@@ -691,7 +812,7 @@
             </div>
           </article>
 
-          <!-- Projeto 6 -->
+          <!-- Projeto 8: Data Science Churn -->
           <article class="project-card" data-category="ds">
             <div>
               <span class="project-category">Data Science &amp; ML</span>
@@ -708,45 +829,6 @@
               <span class="tag">Pandas</span>
               <span class="tag">Modelagem Preditiva</span>
               <span class="tag">Power BI</span>
-            </div>
-          </article>
-
-          <!-- Projeto 7 -->
-          <article class="project-card" data-category="bi">
-            <div>
-              <span class="project-category">Analytics Comercial</span>
-              <h3>Suite de Dashboards de Vendas, Metas &amp; Produtividade</h3>
-              <ul class="project-details">
-                <li><strong>Desafio:</strong> Acompanhar ritmo diário de vendas por dias úteis, cancelamentos e produtividade de equipes comerciais e técnicas.</li>
-                <li><strong>Solução:</strong> Modelagem em Power BI com cálculos dinâmicos de dias úteis, cards KPI customizados e integração com base ERP/CRM.</li>
-                <li><strong>Impacto:</strong> Monitoramento diário de atingimento de metas e tomada de decisão rápida sobre campanhas e operação.</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">Power Query</span>
-              <span class="tag">DAX</span>
-              <span class="tag">KPIs Comerciais</span>
-            </div>
-          </article>
-
-          <!-- Projeto 8 -->
-          <article class="project-card" data-category="automacao">
-            <div>
-              <span class="project-category">Orquestração &amp; APIs</span>
-              <h3>Automação de Fluxos, Validação de Dados &amp; Atendimento</h3>
-              <ul class="project-details">
-                <li><strong>Desafio:</strong> Eliminar tarefas repetitivas de extração web, higienização de mailings e triagem operacional.</li>
-                <li><strong>Solução:</strong> Fluxos automatizados com <strong>n8n, Redis, Python e Selenium</strong>, integrando webhooks, persistência de estado e APIs externas.</li>
-                <li><strong>Impacto:</strong> Redução de falhas manuais e ganho contínuo de escala operacional.</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">n8n</span>
-              <span class="tag">Redis</span>
-              <span class="tag">Python</span>
-              <span class="tag">Selenium</span>
-              <span class="tag">APIs &amp; Webhooks</span>
             </div>
           </article>
         </div>
