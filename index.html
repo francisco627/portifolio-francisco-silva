@@ -1,215 +1,884 @@
 <!DOCTYPE html>
-<html lang="pt-Br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Francisco Fagner | Soluções e Analista de Dados</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francisco Fagner | Especialista BI &amp; MI • Arquitetura de Dados</title>
+  <meta name="description" content="Portfólio de Francisco Fagner da Silva — Especialista BI & MI, Arquitetura de Dados, Data Lakehouse, Python, Modelagem de Dados, Power BI, Oracle EPM, SAP e Data Science." />
   <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: #f0f4f8;
-      color: #1e293b;
-      line-height: 1.6;
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #121826;
+      --bg-card-hover: #182133;
+      --border: #232f46;
+      --text: #e6edf7;
+      --text-muted: #9aa7bd;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --radius: 14px;
+      --max-width: 1120px;
     }
-    header {
-      background: linear-gradient(90deg, #0f172a, #1e293b);
-      color: white;
-      padding: 60px 20px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    header h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-    header p {
-      font-size: 1.25rem;
-      color: #cbd5e1;
-    }
-    <div style="text-align: center; margin-top: -40px; margin-bottom: 40px;">
-  <img src="WhatsApp Image 2025-07-26 at 17.17.15.jpeg" alt="Francisco Fagner" 
-       style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
-</div>
 
-    main {
-      padding: 40px 20px;
-      max-width: 1000px;
-      margin: 0 auto;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    section {
-      margin-bottom: 60px;
+
+    html {
+      scroll-behavior: smooth;
     }
-    h2 {
-      font-size: 1.9rem;
-      color: #0f172a;
-      margin-bottom: 20px;
-      border-bottom: 3px solid #94a3b8;
-      padding-bottom: 6px;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .project {
-      margin-bottom: 28px;
-      padding: 24px;
-      border-radius: 14px;
-      background: white;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .project:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    }
-    .project h3 {
-      margin: 0 0 10px;
-      color: #1e293b;
-      font-size: 1.3rem;
-    }
-    .project p {
-      margin: 6px 0;
-    }
-    .tech {
-      font-size: 0.85rem;
-      color: #475569;
-      margin-bottom: 10px;
-      font-style: italic;
-    }
-    .linkedin-post {
-      background: #ffffff;
-      border-left: 4px solid #0a66c2;
-      padding: 16px;
-      margin-bottom: 32px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    ul {
-      padding-left: 20px;
-    }
-    ul li {
-      margin-bottom: 8px;
-    }
+
     a {
-      color: #0f766e;
+      color: inherit;
       text-decoration: none;
     }
-    a:hover {
-      text-decoration: underline;
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .contact-icons i {
-      margin-right: 8px;
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    footer {
-      background: #0f172a;
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.12), transparent 45%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
       color: #cbd5e1;
-      text-align: center;
-      padding: 30px 20px;
+      font-weight: 500;
+      max-width: 880px;
+      margin-bottom: 22px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: #364769;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: #60a5fa;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    .pillars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pillar-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .pillar-item strong {
+      display: block;
       font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #f1f5f9;
+    }
+
+    .pillar-item span {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary-soft);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #364769;
+      background: var(--bg-card-hover);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 1.14rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .project-details {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .project-details li strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-group h3 {
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: #f1f5f9;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.09);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      color: #dbeafe;
+    }
+
+    /* Contact */
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    .contact-item span:first-child {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item span:last-child {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Francisco Fagner</h1>
-    <p>Arquiteto de Soluções & Analista de Dados</p>
+    <div class="container nav">
+      <a href="#topo" class="brand">
+        <span class="brand-dot"></span>
+        <span>Francisco Fagner</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack Técnica</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Sobre Mim</h2>
-      <p>Sou especialista em soluções de dados com foco em análise preditiva, eficiência operacional e automação inteligente. Tenho experiência em desenvolver pipelines de dados e sistemas de tomada de decisão com base em métricas, integrações e modelos analíticos. Domino ferramentas como <strong>Python, Pandas, Power BI, Selenium, SQL e n8n</strong> e aplico estratégias de dados para impulsionar resultados.</p>
-    </section>
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Disponível para projetos, consultoria e desafios em Dados &amp; BI</div>
+        <h1>Francisco Fagner da Silva</h1>
+        <p class="hero-headline">
+          Especialista BI &amp; MI | Arquitetura de Dados, Data Lakehouse, Python, Modelagem de Dados, Power BI, Automação de Processos Oracle EPM e SAP, Data Science
+        </p>
+        <p class="hero-desc">
+          Transformo dados brutos de ERPs, sistemas financeiros e operações em pipelines escaláveis, camadas analíticas em Parquet, relatórios executivos e automações que eliminam trabalho manual e sustentam decisões estratégicas.
+        </p>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn btn-primary">Explorar Projetos</a>
+          <a href="#contato" class="btn btn-secondary">Entrar em Contato</a>
+        </div>
 
-    <section>
-      <h2>Post em Destaque no LinkedIn</h2>
-      <div class="linkedin-post">
-        <p><strong>🔄 Automatizando ETL na prática com Python 💻🐍</strong></p>
-        <p>Hoje quero compartilhar um pouco do meu trabalho com ETL (Extract, Transform, Load) — uma etapa fundamental em qualquer processo de análise de dados ou inteligência de negócios.</p>
-        <p>📁 Projeto que automatiza o tratamento de bases contratuais e calcula indicadores como Net Adds e Churn com pandas e lógica de negócio aplicada.</p>
-        <p>📁 Script focado em agrupamento de dados e geração de listas segmentadas para campanhas.</p>
-        <p>💡 ETL é onde acontece a inteligência: limpar, transformar, agregar e entregar valor real para quem toma decisões.</p>
-        <p><strong>🛠️ Tecnologias utilizadas:</strong><br>Python, Pandas, Automação de processos, Manipulação de arquivos CSV/Excel</p>
-        <p style="color:#0a66c2; font-size: 0.9rem;">#ETL #Python #DataEngineering #TransformacaoDeDados #Automatizacao #Pandas #DataAnalytics #LinkedInTech</p>
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-value">4+ Anos</div>
+            <div class="metric-label">Atuação dedicada em BI, Engenharia Analítica e Data Science</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">ETL &amp; Lakehouse</div>
+            <div class="metric-label">Pipelines em Python, Parquet, SQL e processamento em lote</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">SAP &amp; Oracle EPM</div>
+            <div class="metric-label">Automação contábil, financeira, conciliação e KPIs (ROE/ROIC)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">BI Governado</div>
+            <div class="metric-label">Power BI, RLS, Power Automate e portais executivos SharePoint</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Projetos em Destaque</h2>
-      <div class="project">
-        <h3>Dashboard de Gestão de Atendimento</h3>
-        <p class="tech">Power BI, Indicadores de Atendimento</p>
-        <p>Dashboard interativo desenvolvido no Power BI para monitoramento de performance operacional, tempo médio de atendimento, satisfação, volume de tickets e análise por canal de entrada. Utilizado para tomada de decisões estratégicas e operacionais.</p>
-    <section>
-      <h2>Projetos em Destaque</h2>
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Perfil Profissional</div>
+          <h2 class="section-title">Sobre Mim</h2>
+          <p class="section-subtitle">
+            Arquitetura analítica orientada a confiabilidade contábil, performance de consulta e eficiência operacional.
+          </p>
+        </div>
 
-      <div class="project">
-        <h3>Classificação de Clientes e Projeção de Vendas & Churn</h3>
-        <p class="tech">Python, Pandas, Scikit-learn, Power BI</p>
-        <p>Modelo de machine learning para classificar clientes com base no histórico de pagamento, segmentar por região e projetar cenários de vendas e churn. Resultados visualizados em dashboard Power BI com insights acionáveis para estratégia comercial.</p>
+        <div class="about-grid">
+          <div class="card about-text">
+            <p>
+              Sou <strong>Especialista BI &amp; MI</strong> e graduando em <strong>Ciência de Dados</strong>, com foco em arquitetura de dados, engenharia de pipelines ETL, modelagem dimensional, automação de processos corporativos e analytics avançado.
+            </p>
+            <p>
+              Atuo na integração e automatização de rotinas envolvendo <strong>SAP</strong>, <strong>Oracle Cloud EPM</strong>, bases SQL, arquivos colunares <strong>Parquet</strong> e ecossistema Microsoft (<strong>Power BI, Power Query, DAX, Power Automate e SharePoint</strong>), garantindo rastreabilidade e auditoria numérica de ponta a ponta.
+            </p>
+            <p>
+              Antes de migrar integralmente para a área de dados há mais de 4 anos, construí uma base sólida em gestão de operações e atendimento — bagagem que me permite traduzir dores reais de negócio em produtos de dados objetivos e de alto impacto.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar-item">
+              <strong>Engenharia &amp; Performance de Dados</strong>
+              <span>Processamento em streaming/lote com Python, tipagem financeira precisa (Decimal) e armazenamento otimizado em Parquet.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>BI Corporativo &amp; Governança</strong>
+              <span>Modelagem estrela, DAX avançado, Row-Level Security (RLS), gatilhos sob demanda e portais executivos.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Automação Financeira &amp; Operacional</strong>
+              <span>Extração e conciliação de razão contábil SAP, relatórios societários/gerenciais no Oracle EPM e orquestração via APIs.</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="project">
-        <h3>ETL de Churn com Projeção de Base Ativa</h3>
-        <p class="tech">Python, Pandas, ExcelWriter</p>
-        <p>Modelo de análise para entender cancelamentos, prever base ativa e projetar crescimento com relatórios mensais segmentados por filial.</p>
-      </div>
-
-      <div class="project">
-        <h3>Dashboard de Análise Operacional</h3>
-        <p class="tech">Power BI, Excel, Pandas</p>
-        <p>Criação de dashboards dinâmicos para acompanhamento de indicadores-chave (KPIs) com foco em churn, faturamento e produtividade.</p>
-      </div>
-
-      <div class="project">
-        <h3>Importação Automatizada de Mailings e Disparo no Discador</h3>
-        <p class="tech">Python, Selenium, PyAutoGUI</p>
-        <p>Pipeline completo com login em sistema, leitura de CSVs, tratamento, upload e ativação de campanhas de discagem automática.</p>
-      </div>
-
-      <div class="project">
-        <h3>Bot de Atendimento via WhatsApp com Redis</h3>
-        <p class="tech">n8n, Redis, API WhatsApp</p>
-        <p>Fluxo de atendimento inteligente com segmentação e persistência de etapa de conversa, validação de CEP e integração com APIs externas.</p>
-      </div>
-
-      <div class="project">
-        <h3>Integração Web para Relatórios de Clientes</h3>
-        <p class="tech">Python, Selenium</p>
-        <p>Coleta de dados via interface web, tratamento e upload automatizado de relatórios operacionais para sistemas de gestão.</p>
-      </div>
-
-      <div class="project">
-        <h3>Redução de Churn com Lógica de Classificação</h3>
-        <p class="tech">n8n, Python, CSV, Lógica Condicional</p>
-        <p>Classificação de clientes por risco e automação de ações de retenção com base em padrões de uso e perfil de pagamento.</p>
-      </div>
-
     </section>
 
-    <section>
-      <h2>Habilidades</h2>
-      <ul>
-        <li><strong>Linguagens:</strong> Python, SQL, JavaScript</li>
-        <li><strong>Dados & ETL:</strong> Pandas, ExcelWriter, Web Scraping, APIs</li>
-        <li><strong>Dashboards:</strong> Power BI, Excel Avançado</li>
-        <li><strong>Machine Learning:</strong> Scikit-learn, Modelagem preditiva</li>
-        <li><strong>Orquestração:</strong> n8n, Webhooks, Redis</li>
-        <li><strong>Automatização:</strong> Selenium, PyAutoGUI</li>
-        <li><strong>Foco em Resultado:</strong> Soluções voltadas a eficiência, análise de processos e redução de custo</li>
-      </ul>
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Portfólio Técnico</div>
+          <h2 class="section-title">Projetos em Destaque</h2>
+          <p class="section-subtitle">
+            Soluções desenvolvidas para engenharia de dados, controladoria, finanças, governança de BI e automação inteligente.
+          </p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filtrar projetos">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="engenharia">Engenharia &amp; ETL</button>
+          <button class="filter-btn" data-filter="bi">BI &amp; Finanças</button>
+          <button class="filter-btn" data-filter="automacao">Automação &amp; Apps</button>
+          <button class="filter-btn" data-filter="ds">Data Science</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projeto 1 -->
+          <article class="project-card" data-category="engenharia">
+            <div>
+              <span class="project-category">Engenharia &amp; SAP</span>
+              <h3>Pipeline de Razão Contábil SAP (FBL3N) &amp; App Streamlit</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Converter exports <code>.txt</code> volumosos do SAP (centenas de MB, codificação <code>cp1252</code>) sem estourar memória ou perder precisão contábil.</li>
+                <li><strong>Solução:</strong> Pipeline em Python com leitura em lotes de 100 mil linhas, divisão automática por abas a cada 1 milhão de registros, auditoria de totais com <code>Decimal</code> e interface web em Streamlit.</li>
+                <li><strong>Impacto:</strong> Conversão estruturada de 28 colunas com reconciliação matemática garantida e autoatendimento para analistas.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">SAP FBL3N</span>
+              <span class="tag">Decimal Audit</span>
+              <span class="tag">ETL Batch</span>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="project-card" data-category="engenharia">
+            <div>
+              <span class="project-category">Data Lakehouse &amp; ETL</span>
+              <h3>Consolidação de Conciliação Contábil em Parquet</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Unificar dezenas de arquivos mensais dispersos de múltiplas empresas para análise histórica rápida.</li>
+                <li><strong>Solução:</strong> Script ETL automatizado em Python que padroniza esquemas, aplica regras de negócio e gera uma tabela fato consolidada em formato colunar <strong>Parquet</strong> (~280 mil+ registros).</li>
+                <li><strong>Impacto:</strong> Redução drástica no tempo de atualização e leitura no Power BI, com histórico centralizado e auditável.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Parquet</span>
+              <span class="tag">Modelagem Fato</span>
+              <span class="tag">Power BI</span>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">EPM &amp; Controladoria</span>
+              <h3>Relatórios Financeiros ROE e ROIC no Oracle Cloud EPM</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Padronizar a apuração e disponibilização de indicadores de rentabilidade (ROE e ROIC) para análise societária e executiva.</li>
+                <li><strong>Solução:</strong> Estruturação de consultas e relatórios financeiros no <strong>Oracle Cloud EPM</strong> com validação cruzada de saldos e variações entre períodos.</li>
+                <li><strong>Impacto:</strong> Rastreabilidade de indicadores financeiros críticos e agilidade no fechamento gerencial.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Oracle Cloud EPM</span>
+              <span class="tag">ROE / ROIC</span>
+              <span class="tag">Controladoria</span>
+              <span class="tag">Análise Financeira</span>
+            </div>
+          </article>
+
+          <!-- Projeto 4 -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">BI Corporativo &amp; Governança</span>
+              <h3>Portal Executivo SharePoint &amp; Dashboards Governados</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Centralizar painéis de Controladoria e Gestão Fiscal com controle de acesso por unidade de negócio e atualização sob demanda.</li>
+                <li><strong>Solução:</strong> Portal executivo em <strong>SharePoint</strong> com visualização dedicada, <strong>Row-Level Security (RLS)</strong>, fluxos de atualização via <strong>Power Automate</strong> e documentação operacional.</li>
+                <li><strong>Impacto:</strong> Experiência executiva unificada, segurança por perfil de acesso e autonomia para áreas de negócio.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">RLS</span>
+              <span class="tag">Power Automate</span>
+              <span class="tag">SharePoint</span>
+            </div>
+          </article>
+
+          <!-- Projeto 5 -->
+          <article class="project-card" data-category="automacao">
+            <div>
+              <span class="project-category">Produto Interno &amp; Web App</span>
+              <h3>Demand Day — Gestão de Demandas e SLAs</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Controlar filas de solicitações analíticas, prazos de entrega e níveis de serviço (SLAs) da equipe.</li>
+                <li><strong>Solução:</strong> Desenvolvimento de aplicação web proprietária para registro, priorização, acompanhamento de status e indicadores de atendimento interno.</li>
+                <li><strong>Impacto:</strong> Visibilidade clara de gargalos, previsibilidade de entregas e governança das demandas de BI.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Web App</span>
+              <span class="tag">Gestão de SLAs</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Operações BI</span>
+            </div>
+          </article>
+
+          <!-- Projeto 6 -->
+          <article class="project-card" data-category="ds">
+            <div>
+              <span class="project-category">Data Science &amp; ML</span>
+              <h3>Classificação de Clientes e Projeção de Vendas &amp; Churn</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Antecipar risco de cancelamento e projetar comportamento de base ativa e receita por região/filial.</li>
+                <li><strong>Solução:</strong> Modelagem preditiva em <strong>Python (Scikit-learn e Pandas)</strong> combinada com dashboards em Power BI para simulação de cenários e retenção.</li>
+                <li><strong>Impacto:</strong> Priorização comercial orientada por probabilidade de churn e projeções mensais estruturadas.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Modelagem Preditiva</span>
+              <span class="tag">Power BI</span>
+            </div>
+          </article>
+
+          <!-- Projeto 7 -->
+          <article class="project-card" data-category="bi">
+            <div>
+              <span class="project-category">Analytics Comercial</span>
+              <h3>Suite de Dashboards de Vendas, Metas &amp; Produtividade</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Acompanhar ritmo diário de vendas por dias úteis, cancelamentos e produtividade de equipes comerciais e técnicas.</li>
+                <li><strong>Solução:</strong> Modelagem em Power BI com cálculos dinâmicos de dias úteis, cards KPI customizados e integração com base ERP/CRM.</li>
+                <li><strong>Impacto:</strong> Monitoramento diário de atingimento de metas e tomada de decisão rápida sobre campanhas e operação.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">DAX</span>
+              <span class="tag">KPIs Comerciais</span>
+            </div>
+          </article>
+
+          <!-- Projeto 8 -->
+          <article class="project-card" data-category="automacao">
+            <div>
+              <span class="project-category">Orquestração &amp; APIs</span>
+              <h3>Automação de Fluxos, Validação de Dados &amp; Atendimento</h3>
+              <ul class="project-details">
+                <li><strong>Desafio:</strong> Eliminar tarefas repetitivas de extração web, higienização de mailings e triagem operacional.</li>
+                <li><strong>Solução:</strong> Fluxos automatizados com <strong>n8n, Redis, Python e Selenium</strong>, integrando webhooks, persistência de estado e APIs externas.</li>
+                <li><strong>Impacto:</strong> Redução de falhas manuais e ganho contínuo de escala operacional.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">n8n</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Python</span>
+              <span class="tag">Selenium</span>
+              <span class="tag">APIs &amp; Webhooks</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Contato</h2>
-      <p class="contact-icons"><i class="fa-solid fa-envelope"></i> <a href="mailto:franciscosilva.consult@gmail.com">franciscosilva.consult@gmail.com</a></p>
-      <p class="contact-icons"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/francisco-silva-b40685113">Perfil no LinkedIn</a></p>
-      <p class="contact-icons"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/5511963169205" target="_blank">+55 11 96316-9205</a></p>
+    <!-- STACK -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Competências Técnicas</div>
+          <h2 class="section-title">Stack &amp; Arquitetura</h2>
+          <p class="section-subtitle">
+            Ferramentas e tecnologias aplicadas no ciclo completo: ingestão, modelagem, governança, visualização e automação.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-group">
+            <h3>Engenharia de Dados &amp; ETL</h3>
+            <div class="skill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Pandas</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">Parquet</span>
+              <span class="skill-pill">Data Lakehouse</span>
+              <span class="skill-pill">Modelagem Dimensional</span>
+              <span class="skill-pill">Power Query (M)</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>BI, Analytics &amp; Governança</h3>
+            <div class="skill-list">
+              <span class="skill-pill">Power BI</span>
+              <span class="skill-pill">DAX</span>
+              <span class="skill-pill">Row-Level Security (RLS)</span>
+              <span class="skill-pill">Streamlit</span>
+              <span class="skill-pill">SharePoint</span>
+              <span class="skill-pill">Excel Avançado &amp; VBA</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>ERPs, EPM &amp; Automação</h3>
+            <div class="skill-list">
+              <span class="skill-pill">SAP (FBL3N / Razão)</span>
+              <span class="skill-pill">Oracle Cloud EPM</span>
+              <span class="skill-pill">Power Automate</span>
+              <span class="skill-pill">n8n</span>
+              <span class="skill-pill">Selenium</span>
+              <span class="skill-pill">APIs &amp; Webhooks</span>
+              <span class="skill-pill">Redis</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>Data Science &amp; Estatística</h3>
+            <div class="skill-list">
+              <span class="skill-pill">Scikit-learn</span>
+              <span class="skill-pill">Modelagem Preditiva</span>
+              <span class="skill-pill">Análise de Churn</span>
+              <span class="skill-pill">Projeção de Séries</span>
+              <span class="skill-pill">Validação &amp; Auditoria</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="card contact-box">
+          <div>
+            <div class="section-kicker">Vamos Conversar</div>
+            <h2 class="section-title">Contato</h2>
+            <p class="section-subtitle">
+              Aberto a conexões profissionais, consultoria em Business Intelligence, arquitetura de dados, automação financeira/SAP e projetos analíticos.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:franciscosilva.consult@gmail.com" class="contact-item">
+              <span>E-mail</span>
+              <span>franciscosilva.consult@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>LinkedIn</span>
+              <span>Conectar no LinkedIn ↗</span>
+            </a>
+            <a href="https://github.com/francisco627" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>GitHub</span>
+              <span>github.com/francisco627 ↗</span>
+            </a>
+            <a href="https://wa.me/5511963169205" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>WhatsApp / Telefone</span>
+              <span>+55 11 96316-9205</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2025 Francisco Fagner | Data & Business Solutions
+    <div class="container">
+      © 2026 Francisco Fagner da Silva | Especialista BI &amp; MI • Data &amp; Business Solutions
+    </div>
   </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selected === 'all' || category === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
-
